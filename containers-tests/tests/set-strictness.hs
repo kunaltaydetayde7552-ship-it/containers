@@ -64,6 +64,14 @@ prop_foldl' (NubSorted xs) fun (Bot z) =
     s = S.fromList xs
     f = coerce (applyFunc2 fun) :: B -> OrdA -> B
 
+-- See GitHub issue #1171. These operations intentionally became strict in
+-- their key arguments for the next major release, matching the Map API.
+prop_split_key_strict :: Bool
+prop_split_key_strict = isBottom (S.split (undefined :: Int) S.empty)
+
+prop_splitMember_key_strict :: Bool
+prop_splitMember_key_strict = isBottom (S.splitMember (undefined :: Int) S.empty)
+
 ------------------------------------------------------------------------
 -- * Test list
 
@@ -73,6 +81,8 @@ tests = testGroup "Set"
   , testProperty "prop_foldl" prop_foldl
   , testProperty "prop_foldr'" prop_foldr'
   , testProperty "prop_foldl'" prop_foldl'
+  , testProperty "prop_split_key_strict" prop_split_key_strict
+  , testProperty "prop_splitMember_key_strict" prop_splitMember_key_strict
   ]
 
 ------------------------------------------------------------------------

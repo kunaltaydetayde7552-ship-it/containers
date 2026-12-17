@@ -1443,7 +1443,7 @@ instance NFData1 Set where
 -- where @set1@ comprises the elements of @set@ less than @x@ and @set2@
 -- comprises the elements of @set@ greater than @x@.
 split :: Ord a => a -> Set a -> (Set a,Set a)
-split x t = toPair $ splitS x t
+split !x t = toPair $ splitS x t
 {-# INLINABLE split #-}
 
 splitS :: Ord a => a -> Set a -> StrictPair (Set a) (Set a)
@@ -1458,7 +1458,7 @@ splitS x (Bin _ y l r)
 -- | \(O(\log n)\). Performs a 'split' but also returns whether the pivot
 -- element was found in the original set.
 splitMember :: Ord a => a -> Set a -> (Set a,Bool,Set a)
-splitMember x0 t = case go x0 t of
+splitMember !x0 t = case go x0 t of
   TripleS lt found gt -> (lt, found, gt)
   where
     go _ Tip = TripleS Tip False Tip
